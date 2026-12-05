@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+}
+
+def signingPropertiesFile = rootProject.file(
+        project.findProperty('clockSigningProperties') ?: 'signing.properties')
+def signingProperties = new Properties()
+if (signingPropertiesFile.isFile()) {
+    signingPropertiesFile.withInputStream { signingProperties.load(it) }
+}
+
+android {
+    namespace 'com.b.redsegmentclock'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'com.b.redsegmentclock'
+        minSdk 23
+        // This app is intentionally tailored to Android 6.0. A conservative
+        // target retains its immersive landscape behavior on older devices.
+        targetSdk 28
+        versionCode 6
+        versionName '1.4'
+    }
+
+    signingConfigs {
+        if (signingPropertiesFile.isFile()) {
+            release {
+                storeFile rootProject.file(signingProperties['storeFile'])
+                storePassword signingProperties['storePassword']
+                keyAlias signingProperties['keyAlias']
+                keyPassword signingProperties['keyPassword']
+                enableV1Signing true  // Required for Android 6.0 (API 23).
+                enableV2Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (signingPropertiesFile.isFile()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+        // Direct installation on a dedicated Android 6.0 handset, not a Play
+        // Store submission. Keep API checks active; only the store policy gate
+        // is inapplicable to this project.
+        disable 'ExpiredTargetSdkVersion'
+    }
+}

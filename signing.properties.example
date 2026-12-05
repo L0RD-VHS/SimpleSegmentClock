@@ -1,0 +1,6 @@
+# Copy to signing.properties and use YOUR signing key.
+# Keep signing.properties and keys private; never commit or publish them.
+storeFile=keys/red-segment-clock.jks
+storePassword=REPLACE_WITH_YOUR_STORE_PASSWORD
+keyAlias=red-segment-clock
+keyPassword=REPLACE_WITH_YOUR_KEY_PASSWORD

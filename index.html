@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-site-edition="classic-red-r4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Turn a spare Android phone into a shelf clock. Four classic red digits on black, a steady colon, and no internet required.">
+<title>Simple Segment Clock — Seven segments.</title>
+<link rel="icon" href="docs/assets/classic-red-mark.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+html{background:#000;color:#f8f8f8;color-scheme:dark}
+body{margin:0;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit;text-underline-offset:.22em}a:hover{color:#ff7070}
+a:focus-visible,input:focus-visible+span{outline:2px solid white;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{max-width:1480px;width:94%;margin:auto}
+.header,.brand,nav,.actions,.foot,.selector{display:flex;align-items:center}
+.header{justify-content:space-between;border-bottom:1px solid #505050;min-height:78px}
+.brand{gap:11px;font-weight:720;letter-spacing:-.045em;font-size:clamp(1.05rem,2.2vw,1.95rem);text-decoration:none}
+.brand img{width:32px;height:40px}nav{gap:clamp(16px,3.1vw,50px)}nav a{text-decoration:none;font-size:clamp(.9rem,1.6vw,1.3rem)}
+.hero{display:grid;grid-template-columns:34% 66%;grid-template-rows:1fr auto auto 1fr;align-items:center;padding:clamp(22px,3.2vw,48px) 0 16px;isolation:isolate}
+.intro{grid-column:1;grid-row:2;z-index:1}
+.kicker{display:flex;align-items:center;gap:.85rem;margin:0;font:650 .83rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
+.kicker:before,.features h3:before{content:"";display:block;background:#ff0000;width:30px;height:4px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(3.2rem,6.3vw,6.45rem);line-height:.95;letter-spacing:-.065em;margin:.36em 0 .29em}
+h1 span{color:red}.lead{font-size:clamp(1.08rem,2.05vw,1.98rem);line-height:1.25;max-width:25ch;letter-spacing:-.024em}
+.hero-photo{grid-column:2;grid-row:1 / 5;display:block;width:100%;height:auto}
+.actions{grid-row:3;grid-column:1;z-index:1;flex-wrap:wrap;gap:10px 24px;margin-top:clamp(1.25rem,3.3vw,3.5rem)}
+.button,.source{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.button{background:red;padding:.58em 1em;color:black;font-weight:750;text-decoration:none;font-size:clamp(1.05rem,1.65vw,1.55rem)}
+.button:hover{background:#ff5555;color:black}.source{font-size:clamp(1rem,1.4vw,1.25rem)}
+.features{border-top:1px solid #505050;display:grid;grid-template-columns:repeat(3,1fr);padding:2.25rem 0 2.5rem;gap:2rem}
+.features article+article{padding-left:2rem;border-left:1px solid #393939}
+.features h3{font-size:clamp(1.22rem,2.3vw,2rem);line-height:1.15;letter-spacing:-.045em}
+.features h3:before{margin-bottom:.52em}.features p{margin:.55rem 0 0;color:#ddd;max-width:38ch}
+.section{padding:2.25rem 0;border-top:1px solid #3a3a3a;display:grid;grid-template-columns:1fr 2fr;gap:2rem}
+h2{font-size:clamp(1.45rem,2.8vw,2.25rem);line-height:1.1;letter-spacing:-.05em}
+.note{color:#c8c8c8;max-width:38ch;margin-top:.75rem}
+.textlink{display:inline-block;margin-top:.65rem;color:#eee}
+.instrument{border:1px solid #333;max-width:690px;width:100%;padding:1.1rem 1.1rem .55rem}
+.face svg{display:block;width:100%;max-width:520px;height:auto;margin:auto}
+.selector{min-height:40px;justify-content:space-between;gap:10px;font-size:.78rem;color:#bbb}
+#modes{display:flex;margin:0;padding:0;border:0}#modes label{position:relative;cursor:pointer;padding:4px}
+#modes span{display:inline-block;padding:.3rem .6rem;color:#aaa;border:1px solid transparent}
+#modes input:checked+span{border-color:#923a3a;color:white;background:#251313}
+.sr,#modes input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;white-space:nowrap}
+.skip{position:absolute;z-index:3;left:.5rem;top:.5rem;transform:translateY(-170%);background:white;color:black;padding:.5rem}.skip:focus{transform:none}
+.steps{padding-left:1.25rem;margin:0;max-width:66ch}.steps li+li{margin-top:.65rem}.steps li::marker{color:#ff5959}
+.foot{border-top:1px solid #393939;justify-content:space-between;gap:1rem;padding:1.1rem 0 2rem;color:#bbb;font-size:.82rem}.foot b{color:#ff6262}
+@media(max-width:700px){
+.shell{width:91%}.header{min-height:62px}.brand{gap:6px}.brand img{width:23px;height:30px}
+.hero{display:flex;flex-direction:column;align-items:stretch;padding:2rem 0 1.75rem}
+h1{margin:.35em 0 .24em;font-size:clamp(2.85rem,10.5vw,4.6rem)}h1 br{display:none}
+.lead{max-width:33ch}.hero-photo{margin:.7rem 0 .45rem}.actions{margin-top:.35rem}
+.features,.section{display:block;padding:1.65rem 0}.features article+article{border:0;padding:0;margin-top:1.5rem}
+.features p{max-width:none}.section>div+figure,.section>div+div{margin-top:1.25rem}
+.foot{flex-wrap:wrap}.selector{flex-wrap:wrap}
+}
+@media(max-width:360px){nav{gap:10px}.brand{font-size:1rem}nav a{font-size:.8rem}.actions{gap:14px}.instrument{padding:.6rem}}
+</style>
+<script src="docs/assets/classic-red-r2.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="header">
+<a class="brand" href="#main"><img src="docs/assets/classic-red-mark.svg" alt="">Simple Segment Clock</a>
+<nav aria-label="Main"><a href="#features">Features</a><a href="#install">Install</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><p class="kicker">Android app / v1.4</p><h1 id="title">Seven <br>segments<span>.</span></h1>
+<p class="lead">Turn a spare Android phone into a shelf clock.</p></div>
+<img class="hero-photo" src="docs/assets/phone-on-stand.webp" alt="An unbranded black phone in a bamboo stand, displaying 20:48 in bright red seven-segment digits." width="1030" height="656">
+<div class="actions"><a class="button" href="docs/downloads/SimpleSegmentClock-1.4.apk" download>Download APK</a><a class="source" href="docs/downloads/SimpleSegmentClock-1.4-source.zip" download>Source ZIP</a></div>
+</section>
+<section class="features" id="features" aria-label="Features">
+<article><h3>Steady display</h3><p>24-hour time with a steady colon. The screen stays on in either landscape orientation.</p></article>
+<article><h3>Adjustable digits</h3><p>Pinch to resize. Choose from eight styles, adjust the glow, or set your own RGB color.</p></article>
+<article><h3>Day and night</h3><p>Optional brightness follows a seasonal CET/CEST schedule: 70% by day and minimum brightness at night.</p></article>
+</section>
+<section class="section" aria-labelledby="preview">
+<div><h2 id="preview">Try the clock</h2><p class="note">See the classic red face at 20:48 or switch to your local time.</p><a class="textlink" href="docs/assets/classic-red-style-sheet.svg">See all eight styles</a></div>
+<figure class="instrument" aria-label="Classic red clock preview"><div class="face" id="face"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 504 200" width="504" height="200" role="img" aria-labelledby="clock-face-title">
+  <title id="clock-face-title">20:48 — classic red seven-segment clock</title>
+  <rect x="-8" y="-8" width="504" height="200" fill="#000"/>
+  <g fill="#ff0000">
+    <g transform="translate(0 0)"><g class="digit" data-value="2" transform="translate(0 0)">
+      <polygon data-segment="a" points="17,0 83,0 93,10 83,20 17,20 7,10"/>
+      <polygon data-segment="b" points="100,17 100,75 90,85 80,75 80,27 90,17"/>
+      <polygon data-segment="c" points="100,99 100,157 90,167 80,157 80,109 90,99" visibility="hidden"/>
+      <polygon data-segment="d" points="17,164 83,164 93,174 83,184 17,184 7,174"/>
+      <polygon data-segment="e" points="0,99 10,99 20,109 20,157 10,167 0,157"/>
+      <polygon data-segment="f" points="0,17 10,17 20,27 20,75 10,85 0,75" visibility="hidden"/>
+      <polygon data-segment="g" points="17,82 83,82 93,92 83,102 17,102 7,92"/>
+    </g></g>
+    <g transform="translate(114 0)"><g class="digit" data-value="0" transform="translate(0 0)">
+      <polygon data-segment="a" points="17,0 83,0 93,10 83,20 17,20 7,10"/>
+      <polygon data-segment="b" points="100,17 100,75 90,85 80,75 80,27 90,17"/>
+      <polygon data-segment="c" points="100,99 100,157 90,167 80,157 80,109 90,99"/>
+      <polygon data-segment="d" points="17,164 83,164 93,174 83,184 17,184 7,174"/>
+      <polygon data-segment="e" points="0,99 10,99 20,109 20,157 10,167 0,157"/>
+      <polygon data-segment="f" points="0,17 10,17 20,27 20,75 10,85 0,75"/>
+      <polygon data-segment="g" points="17,82 83,82 93,92 83,102 17,102 7,92" visibility="hidden"/>
+    </g></g>
+    <g transform="translate(274 0)"><g class="digit" data-value="4" transform="translate(0 0)">
+      <polygon data-segment="a" points="17,0 83,0 93,10 83,20 17,20 7,10" visibility="hidden"/>
+      <polygon data-segment="b" points="100,17 100,75 90,85 80,75 80,27 90,17"/>
+      <polygon data-segment="c" points="100,99 100,157 90,167 80,157 80,109 90,99"/>
+      <polygon data-segment="d" points="17,164 83,164 93,174 83,184 17,184 7,174" visibility="hidden"/>
+      <polygon data-segment="e" points="0,99 10,99 20,109 20,157 10,167 0,157" visibility="hidden"/>
+      <polygon data-segment="f" points="0,17 10,17 20,27 20,75 10,85 0,75"/>
+      <polygon data-segment="g" points="17,82 83,82 93,92 83,102 17,102 7,92"/>
+    </g></g>
+    <g transform="translate(388 0)"><g class="digit" data-value="8" transform="translate(0 0)">
+      <polygon data-segment="a" points="17,0 83,0 93,10 83,20 17,20 7,10"/>
+      <polygon data-segment="b" points="100,17 100,75 90,85 80,75 80,27 90,17"/>
+      <polygon data-segment="c" points="100,99 100,157 90,167 80,157 80,109 90,99"/>
+      <polygon data-segment="d" points="17,164 83,164 93,174 83,184 17,184 7,174"/>
+      <polygon data-segment="e" points="0,99 10,99 20,109 20,157 10,167 0,157"/>
+      <polygon data-segment="f" points="0,17 10,17 20,27 20,75 10,85 0,75"/>
+      <polygon data-segment="g" points="17,82 83,82 93,92 83,102 17,102 7,92"/>
+    </g></g>
+    <g class="colon"><rect x="238" y="53" width="12" height="12" rx="1"/><rect x="238" y="119" width="12" height="12" rx="1"/></g>
+  </g>
+</svg></div>
+<figcaption class="selector"><span>Classic red · 24-hour</span>
+<fieldset id="modes" hidden><legend class="sr">Clock preview time</legend><label><input type="radio" name="preview-mode" value="sample" checked><span>Sample</span></label><label><input type="radio" name="preview-mode" value="local"><span>Local time</span></label></fieldset></figcaption></figure>
+</section>
+<section class="section" id="install" aria-labelledby="install-heading">
+<div><h2 id="install-heading">Install on Android</h2><p class="note">Android 6.0 or newer · 58 kB</p></div>
+<div><ol class="steps">
+          <li><strong>Get the APK.</strong> <a href="docs/downloads/SimpleSegmentClock-1.4.apk" download="SimpleSegmentClock-1.4.apk">Download v1.4</a> on your phone or copy it there.</li>
+          <li><strong>Open it and tap Install.</strong> If Android 6 blocks the file, allow <b>Settings → Security → Unknown sources</b> for installation. You can turn this off afterward.</li>
+          <li><strong>Turn the phone sideways.</strong> Tap the clock face for settings. Installing over an earlier signed release keeps your settings.</li>
+        </ol><a class="textlink" href="docs/downloads/SHA256SUMS.txt">Verify download checksums</a></div>
+</section></main>
+<footer class="foot"><span>Simple Segment Clock <b>Classic Red · v1.4</b></span><a href="docs/assets/website-mockup.png">View the original website mockup</a></footer>
+</div>
+</body>
+</html>

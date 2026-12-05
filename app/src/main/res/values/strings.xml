@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Simple Segment Clock</string>
+    <string name="hide_controls">Hide</string>
+    <string name="fit_screen">Fit screen</string>
+    <string name="size_percent">Size %1$d%%</string>
+    <string name="size_control">Digit size</string>
+    <string name="glow_off">Glow Off</string>
+    <string name="glow_percent">Glow %1$d%%</string>
+    <string name="glow_control">Glow strength. Zero turns the glow off.</string>
+    <string name="sun_brightness_label">Sunrise / sunset brightness</string>
+    <string name="sun_brightness_hint" formatted="false">CET / CEST seasonal schedule · 70% day / 0% night (minimum)</string>
+    <string name="sun_brightness_disabled">Off · Using phone brightness</string>
+    <string name="sun_brightness_day" formatted="false">Daytime (70%)</string>
+    <string name="sun_brightness_night" formatted="false">Nighttime (0%)</string>
+    <string name="sun_brightness_status">Now: %1$s · Sunrise %2$s · Sunset %3$s</string>
+    <string name="nixie_preset">Nixie preset</string>
+    <string name="nixie_preset_description">Apply Nixie tube digits, warm orange, and 65 percent glow.</string>
+    <string name="gesture_hint">Pinch to resize. Tap the clock for controls.</string>
+    <string name="clock_description">Current time %1$s. Tap for controls. Pinch to resize.</string>
+    <string name="digit_style_label">Style</string>
+    <string name="digit_style_control">Digit style</string>
+    <string name="clock_color_label">Color</string>
+    <string name="clock_color_control">Clock color</string>
+    <string name="red_channel">Red channel</string>
+    <string name="green_channel">Green channel</string>
+    <string name="blue_channel">Blue channel</string>
+    <string name="red_value">R %1$d</string>
+    <string name="green_value">G %1$d</string>
+    <string name="blue_value">B %1$d</string>
+    <string name="hex_label">Hex</string>
+    <string name="rgb_hex_control">RGB hexadecimal color</string>
+    <string name="apply_color">Apply</string>
+    <string name="rgb_hint">Sliders update live. Apply sets the hex value.</string>
+    <string name="hex_pending">Tap Apply to use this hex value.</string>
+    <string name="hex_error">Enter exactly 6 hexadecimal digits, for example #FF4500.</string>
+</resources>

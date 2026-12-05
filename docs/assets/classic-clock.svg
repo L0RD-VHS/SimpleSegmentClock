@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 504 200" width="504" height="200" role="img" aria-labelledby="clock-face-title">
+  <title id="clock-face-title">20:48 — classic red seven-segment clock</title>
+  <rect x="-8" y="-8" width="504" height="200" fill="#000"/>
+  <g fill="#ff0000">
+    <g transform="translate(0 0)"><g class="digit" data-value="2" transform="translate(0 0)">
+      <polygon data-segment="a" points="17,0 83,0 93,10 83,20 17,20 7,10"/>
+      <polygon data-segment="b" points="100,17 100,75 90,85 80,75 80,27 90,17"/>
+      <polygon data-segment="c" points="100,99 100,157 90,167 80,157 80,109 90,99" visibility="hidden"/>
+      <polygon data-segment="d" points="17,164 83,164 93,174 83,184 17,184 7,174"/>
+      <polygon data-segment="e" points="0,99 10,99 20,109 20,157 10,167 0,157"/>
+      <polygon data-segment="f" points="0,17 10,17 20,27 20,75 10,85 0,75" visibility="hidden"/>
+      <polygon data-segment="g" points="17,82 83,82 93,92 83,102 17,102 7,92"/>
+    </g></g>
+    <g transform="translate(114 0)"><g class="digit" data-value="0" transform="translate(0 0)">
+      <polygon data-segment="a" points="17,0 83,0 93,10 83,20 17,20 7,10"/>
+      <polygon data-segment="b" points="100,17 100,75 90,85 80,75 80,27 90,17"/>
+      <polygon data-segment="c" points="100,99 100,157 90,167 80,157 80,109 90,99"/>
+      <polygon data-segment="d" points="17,164 83,164 93,174 83,184 17,184 7,174"/>
+      <polygon data-segment="e" points="0,99 10,99 20,109 20,157 10,167 0,157"/>
+      <polygon data-segment="f" points="0,17 10,17 20,27 20,75 10,85 0,75"/>
+      <polygon data-segment="g" points="17,82 83,82 93,92 83,102 17,102 7,92" visibility="hidden"/>
+    </g></g>
+    <g transform="translate(274 0)"><g class="digit" data-value="4" transform="translate(0 0)">
+      <polygon data-segment="a" points="17,0 83,0 93,10 83,20 17,20 7,10" visibility="hidden"/>
+      <polygon data-segment="b" points="100,17 100,75 90,85 80,75 80,27 90,17"/>
+      <polygon data-segment="c" points="100,99 100,157 90,167 80,157 80,109 90,99"/>
+      <polygon data-segment="d" points="17,164 83,164 93,174 83,184 17,184 7,174" visibility="hidden"/>
+      <polygon data-segment="e" points="0,99 10,99 20,109 20,157 10,167 0,157" visibility="hidden"/>
+      <polygon data-segment="f" points="0,17 10,17 20,27 20,75 10,85 0,75"/>
+      <polygon data-segment="g" points="17,82 83,82 93,92 83,102 17,102 7,92"/>
+    </g></g>
+    <g transform="translate(388 0)"><g class="digit" data-value="8" transform="translate(0 0)">
+      <polygon data-segment="a" points="17,0 83,0 93,10 83,20 17,20 7,10"/>
+      <polygon data-segment="b" points="100,17 100,75 90,85 80,75 80,27 90,17"/>
+      <polygon data-segment="c" points="100,99 100,157 90,167 80,157 80,109 90,99"/>
+      <polygon data-segment="d" points="17,164 83,164 93,174 83,184 17,184 7,174"/>
+      <polygon data-segment="e" points="0,99 10,99 20,109 20,157 10,167 0,157"/>
+      <polygon data-segment="f" points="0,17 10,17 20,27 20,75 10,85 0,75"/>
+      <polygon data-segment="g" points="17,82 83,82 93,92 83,102 17,102 7,92"/>
+    </g></g>
+    <g class="colon"><rect x="238" y="53" width="12" height="12" rx="1"/><rect x="238" y="119" width="12" height="12" rx="1"/></g>
+  </g>
+</svg>

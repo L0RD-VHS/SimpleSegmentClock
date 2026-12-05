@@ -1,0 +1,2 @@
+199361be40de89eb27036fbb79c0bcf67f7376b5472cf24c4399bb446780e33d  SimpleSegmentClock-1.4.apk
+841a60521cef6c28df3fa4ca2c87beebac6bb113711a82f9cf4e8b76e8c86e3f  SimpleSegmentClock-1.4-source.zip
